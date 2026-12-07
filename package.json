@@ -1,9 +1,10 @@
 {
-  "name": "prova2",
+  "name": "smart-stock-web",
   "version": "1.0.0",
-  "description": "prova2",
-  "main": "index.js",
+  "description": "Sistema web de controle de estoque (TCC Smart Stock)",
+  "main": "app.js",
   "scripts": {
+    "start": "node app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
