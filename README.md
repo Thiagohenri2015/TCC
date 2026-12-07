@@ -2,7 +2,7 @@
 
 Sistema web de controle de estoque desenvolvido como parte do TCC **Smart Stock**, de Engenharia da Computação: um projeto de IoT para estoque com empilhadeira.
 
-O firmware da empilhadeira está no repositório [CodigoEmpilhadeira](https://github.com/Thiagohenri2015/CodigoEmpilhadeira).
+O firmware da empilhadeira está no repositório [smart-stock-empilhadeira](https://github.com/Thiagohenri2015/smart-stock-empilhadeira).
 
 ## Funcionalidades
 
@@ -35,8 +35,8 @@ Requisitos: Node.js 20.6 ou superior e MySQL.
 > O script de criação do banco de dados ainda será adicionado ao repositório.
 
 ```bash
-git clone https://github.com/Thiagohenri2015/TCC.git
-cd TCC
+git clone https://github.com/Thiagohenri2015/smart-stock-web.git
+cd smart-stock-web
 npm install
 cp .env.example .env    # ajuste os dados do banco e a JWT_SECRET
 node --env-file=.env app.js
