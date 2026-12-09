@@ -1,8 +1,12 @@
 // Importa o módulo 'express', que é um framework web para criar e configurar servidores HTTP.
 const express = require('express');
+require('dotenv').config();
 
 const path = require('path');
+const Broker = require('./model/Broker');
 
+// conectar ao broker (usa variáveis em model/Broker.js que leem process.env)
+Broker.connectar();
 
 // Importa os roteadores
 const TipoUsuarioRouter = require('./router/TipoUsuarioRouter');
@@ -18,7 +22,7 @@ const cors = require('cors');
 app.use(cors());
 
 // Define a porta na qual o servidor vai escutar.
-const portaServico = 80;
+const portaServico = process.env.PORTA_SERVICO ? parseInt(process.env.PORTA_SERVICO, 10) : 80;
 
 // Middleware para tratar JSON nas requisições.
 app.use(express.json());
@@ -77,5 +81,5 @@ app.get('/operacao', (req, res) => {
 
 // Inicia o servidor e exibe no console o endereço da API.
 app.listen(portaServico, () => {
-    console.log(`API rodando no endereço: http://localhost:${portaServico}/`);
+    console.log(`API rodando no endereço: http://localhost:${portaServico}/login`);
 });

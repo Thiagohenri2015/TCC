@@ -27,9 +27,10 @@ class Prateleira {
 
     async delete() {
         const conexao = Banco.getConexao();
-        const SQL = 'UPDATE tblPrateleiras SET intLixeira = 1 WHERE idTblPrateleiras = ?';
+        const SQL = 'UPDATE tblPrateleiras SET intLixeira = 1 WHERE idtblPrateleiras = ?';
 
         try {
+            console.log('Deletando prateleira com ID:', this._idPrateleira);
             const [result] = await conexao.promise().execute(SQL, [this._idPrateleira]);
             return result.affectedRows > 0;
         } catch (error) {
@@ -40,7 +41,7 @@ class Prateleira {
 
     async update() {
         const conexao = Banco.getConexao();
-        const SQL = 'UPDATE tblPrateleiras SET strDescricao = ?, intQuadra = ?, intLote = ?, datDataUltimaAlteracao = NOW() WHERE idTblPrateleiras = ? AND intLixeira = 0';
+        const SQL = 'UPDATE tblPrateleiras SET strDescricao = ?, intQuadra = ?, intLote = ?, datDataUltimaAlteracao = NOW() WHERE idtblPrateleiras = ? AND intLixeira = 0';
 
         try {
             const [result] = await conexao.promise().execute(SQL, [this._descricao, this._quadra, this._lote, this._idPrateleira]);
@@ -80,7 +81,7 @@ class Prateleira {
 
     async readByID() {
         const conexao = Banco.getConexao();
-        const SQL = 'SELECT * FROM tblPrateleiras WHERE idTblPrateleiras = ? and intlixeira = 0';
+        const SQL = 'SELECT * FROM tblPrateleiras WHERE idtblPrateleiras = ? and intlixeira = 0';
 
         try {
             const [rows] = await conexao.promise().execute(SQL, [this._idPrateleira]);

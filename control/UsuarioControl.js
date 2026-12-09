@@ -16,7 +16,7 @@ module.exports = class UsuarioControl {
         usuario.cpf = request.body.usuario.cpf;
         usuario.senha = request.body.usuario.senha;
         const tipoUsuario = new TipoUsuario();
-        tipoUsuario._idTipoUsuario = request.body.usuario.tipoUsuario.idTblTipoUsuarios;
+        tipoUsuario._idTipoUsuario = request.body.usuario.tipoUsuario.idtblTipoUsuarios;
 
         usuario.intLixeira = 0;  
 
@@ -63,7 +63,7 @@ module.exports = class UsuarioControl {
         }
         usuario.cpf = request.body.usuario.cpf;
         const tipoUsuario = new TipoUsuario();
-        tipoUsuario._idTipoUsuario = request.body.usuario.tipoUsuario.idTblTipoUsuarios;
+        tipoUsuario._idTipoUsuario = request.body.usuario.tipoUsuario.idtblTipoUsuarios;
         usuario.tipoUsuario = tipoUsuario;
         // intLixeira não deve ser alterado aqui
 

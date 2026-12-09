@@ -43,7 +43,7 @@ validar_CamposUsuario(request, response, next) {
         });
     }
 
-    if (!tipoUsuario || !tipoUsuario.idTblTipoUsuarios) {
+    if (!tipoUsuario || !tipoUsuario.idtblTipoUsuarios) {
         return response.status(200).send({
             status: false,
             msg: "Selecione um tipo de usuário válido"

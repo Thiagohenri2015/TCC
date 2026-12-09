@@ -1,18 +1,15 @@
 const jwt = require('jsonwebtoken');
-const crypto = require('crypto');
-
-// Sem JWT_SECRET, usa uma chave temporária: os logins expiram quando o servidor reinicia.
-const chaveSecreta = process.env.JWT_SECRET || crypto.randomBytes(48).toString('base64');
+require('dotenv').config();
 
 class MeuTokenJWT {
     constructor() {
-        this._key = chaveSecreta; // Definida pela variável de ambiente JWT_SECRET
-        this._alg = 'HS256'; // Algoritmo de criptografia
+        this._key = process.env.JWT_SECRET; // Chave secreta
+        this._alg = process.env.JWT_ALG ; // Algoritmo de criptografia || 'HS256'
         this._type = 'JWT'; 
-        this._iss = 'http://localhost'; // Emissor do token
-        this._aud = 'http://localhost'; // Destinatário do token
-        this._sub = "acesso_sistema"; // Assunto do token
-        this._duracaoToken = 3600 * 24 * 30; // Duração do token (30 dias)
+        this._iss = process.env.JWT_ISS ; // Emissor do token || 'http://localhost'
+        this._aud = process.env.JWT_AUD ; // Destinatário do token || 'http://localhost'
+        this._sub = process.env.JWT_SUB ; // Assunto do token || "acesso_sistema"
+        this._duracaoToken = process.env.JWT_DURACAO ? parseInt(process.env.JWT_DURACAO, 10) : 3600 * 24 * 30; // Duração do token (30 dias)
     }
 
     gerarToken(parametroClaims) {

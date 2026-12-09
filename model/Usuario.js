@@ -16,7 +16,7 @@ class Usuario {
 
     async create() {
     const conexao = Banco.getConexao();
-    const SQL = 'INSERT INTO tblusuarios (strnome, stremail, strsenha, strcpf, TblTipoUsuarios_idTblTipoUsuarios, intLixeira, datDataCadastro, datDataUltimaAltercao) VALUES (?, ?, MD5(?), ?, ?, 0, NOW(), NOW())';
+    const SQL = 'INSERT INTO tblUsuarios (strnome, stremail, strsenha, strcpf, tblTipoUsuarios_idtblTipoUsuarios, intLixeira, datDataCadastro, datDataUltimaAltercao) VALUES (?, ?, MD5(?), ?, ?, 0, NOW(), NOW())';
 
     try {
         const [result] = await conexao.promise().execute(SQL, [
@@ -41,7 +41,7 @@ class Usuario {
 
     async delete() {
         const conexao = Banco.getConexao();
-        const SQL = 'UPDATE tblusuarios SET intlixeira = 1 WHERE idtblusuario = ?;';
+        const SQL = 'UPDATE tblUsuarios SET intlixeira = 1 WHERE idtblusuario = ?;';
 
         try {
             const [result] = await conexao.promise().execute(SQL, [this._idUsuario]);
@@ -54,7 +54,7 @@ class Usuario {
 
     async update() {
         const conexao = Banco.getConexao();
-        const SQL = 'UPDATE tblusuarios SET strnome=?, stremail=?, strsenha=MD5(?), strcpf=?, TblTipoUsuarios_idTblTipoUsuarios=? , datDataUltimaAltercao = NOW() WHERE idTblUsuario= ? AND intlixeira = 0;';
+        const SQL = 'UPDATE tblUsuarios SET strnome=?, stremail=?, strsenha=MD5(?), strcpf=?, tblTipoUsuarios_idtblTipoUsuarios=? , datDataUltimaAltercao = NOW() WHERE idTblUsuario= ? AND intlixeira = 0;';
 
         try {
             const [result] = await conexao.promise().execute(SQL, [this._nomeUsuario, this._email, this._senha, this._cpf, this._tipoUsuario._idTipoUsuario, this._idUsuario]);
@@ -67,7 +67,7 @@ class Usuario {
 
     async readAll() {
         const conexao = Banco.getConexao();
-        const SQL = 'SELECT * FROM tblusuarios WHERE intLixeira = 0 ORDER BY strNome;';
+        const SQL = 'SELECT * FROM tblUsuarios WHERE intLixeira = 0 ORDER BY strNome;';
 
         try {
             const [rows] = await conexao.promise().execute(SQL);
@@ -80,7 +80,7 @@ class Usuario {
 
     async readByID() {
         const conexao = Banco.getConexao();
-        const SQL = 'SELECT * FROM tblusuarios WHERE idtblusuario = ?;';
+        const SQL = 'SELECT * FROM tblUsuarios WHERE idtblUsuario = ?;';
 
         try {
             const [rows] = await conexao.promise().execute(SQL, [this._idUsuario]);
@@ -110,10 +110,10 @@ class Usuario {
     async login() {
         const conexao = Banco.getConexao();
         const SQL = `
-            SELECT COUNT(*) AS qtd, U.idTblUsuario, U.strNome, U.strEmail, TU.idTblTipoUsuarios, TU.strDescricao
+            SELECT COUNT(*) AS qtd, U.idTblUsuario, U.strNome, U.strEmail, TU.idtblTipoUsuarios, TU.strDescricao
             FROM tblUsuarios AS U
-            JOIN tbltipousuarios AS TU ON U.TblTipoUsuarios_idTblTipoUsuarios = TU.idTblTipoUsuarios
-            WHERE U.strEmail = ? AND U.strSenha = MD5(?);
+            JOIN tblTipoUsuarios AS TU ON U.tblTipoUsuarios_idtblTipoUsuarios = TU.idtblTipoUsuarios
+            WHERE U.strEmail = ? AND U.strSenha = MD5(?) GROUP BY U.idTblUsuario;
         `;
 
         try {
@@ -124,7 +124,7 @@ class Usuario {
                 this._idUsuario = tupla.idTblUsuario;
                 this._nomeUsuario = tupla.strNome;
                 this._email = tupla.strEmail;
-                this._tipoUsuario._idTipoUsuario = tupla.idTblTipoUsuarios;
+                this._tipoUsuario._idTipoUsuario = tupla.idtblTipoUsuarios;
                 this._tipoUsuario._nomeTipoUsuario = tupla.strDescricao;
 
                 return true;

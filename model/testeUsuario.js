@@ -10,7 +10,7 @@ async function testarUsuario() {
     const usuario = new Usuario();
     usuario.nomeUsuario = "João da Silva";
     usuario.email = "joao.silva@example.com";
-    usuario.cpf = "12345678901";
+    usuario.cpf = "00000000000";
     usuario.senha = "senha123";
     usuario.tipoUsuario = tipoUsuario;
 

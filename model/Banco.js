@@ -1,12 +1,12 @@
 const mysql = require('mysql2');
 
 class Banco {
-    // Propriedades estáticas para armazenar informações de conexão com o banco de dados
-    static HOST = process.env.DB_HOST || '127.0.0.1';
-    static USER = process.env.DB_USER || 'root';
-    static PWD = process.env.DB_PASSWORD || '';
-    static DB = process.env.DB_NAME || 'mydb';
-    static PORT = process.env.DB_PORT || 3306;
+    // Propriedades estáticas para armazenar informações de conexão com o banco de dados (lidas do .env)
+    static HOST = process.env.DB_HOST ; //|| '127.0.0.1'
+    static USER = process.env.DB_USER; //|| 'root'
+    static PWD = process.env.DB_PASSWORD; //|| 'root'
+    static DB = process.env.DB_NAME; //|| 'TCC'
+    static PORT = process.env.DB_PORT ? parseInt(process.env.DB_PORT, 10) : 3306;
     static CONEXAO = null;
 
     // Método privado para estabelecer uma conexão com o banco de dados
