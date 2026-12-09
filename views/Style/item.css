@@ -1,0 +1,60 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background-image: url("../assets/telaMenu.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+.container {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 80px auto;
+  max-width: 960px;
+  backdrop-filter: blur(10px);
+}
+.btn-voltar {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: #1b4acc;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-weight: 600;
+}
+.btn-voltar:hover {
+  background-color: #163ca3;
+}
+.form-section {
+  margin-bottom: 20px;
+}
+.form-section .form-control,
+.form-section .form-select {
+  border-radius: 10px;
+}
+.table {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+.table thead {
+  color: #306bff;
+}
+.pagination {
+  justify-content: center;
+}
+.btn-clean {
+  background-color: #dc3545;
+  color: #fff;
+  border-radius: 10px;
+  margin-left: 10px;
+}
+.btn-clean:hover {
+  background-color: #c82333;
+}

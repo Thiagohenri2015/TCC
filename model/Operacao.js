@@ -1,6 +1,8 @@
 const Banco = require('./Banco');
 const Usuario = require('./Usuario');
 const Item = require('./Item');
+const Broker = require('./Broker');
+
 
 class Operacao {
     constructor() {
@@ -16,8 +18,8 @@ class Operacao {
         const conexao = Banco.getConexao();
         const SQL = `
             INSERT INTO tblOperacoes (
-                tblitens_idtblItens,
-                tblusuarios_idTblUsuario,
+                tblItens_idtblItens,
+                tblUsuarios_idTblUsuario,
                 strCodigoEvento,
                 datDataCadastro,
                 datDataOperacao
@@ -25,12 +27,15 @@ class Operacao {
         `;
 
         try {
+            
             const [result] = await conexao.promise().execute(SQL, [
                 this._item.idItem,
                 this._usuario.idUsuario,
                 this._codigoEvento
             ]);
             this._idOperacao = result.insertId;
+            
+            Broker.enviar(this._codigoEvento);
             return result.affectedRows > 0;
         } catch (error) {
             console.error('Erro ao criar operação:', error);

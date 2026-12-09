@@ -8,7 +8,7 @@ class TipoUsuario {
 
     async create() {
         const conexao = Banco.getConexao();
-        const SQL = 'INSERT INTO tbltipousuarios (strDescricao) VALUES (?);';
+        const SQL = 'INSERT INTO tblTipoUsuarios (strDescricao) VALUES (?);';
 
         try {
             const [result] = await conexao.promise().execute(SQL, [this.nomeTipoUsuario]);
@@ -22,7 +22,7 @@ class TipoUsuario {
 
     async delete() {
         const conexao = Banco.getConexao();
-        const SQL = 'DELETE FROM tbltipousuarios WHERE idTblTipoUsuarios = ?;';
+        const SQL = 'DELETE FROM tblTipoUsuarios WHERE idtblTipoUsuarios = ?;';
 
         try {
             const [result] = await conexao.promise().execute(SQL, [this.idTipoUsuario]);
@@ -35,7 +35,7 @@ class TipoUsuario {
 
     async update() {
         const conexao = Banco.getConexao();
-        const SQL = 'UPDATE tbltipousuarios SET strDescricao=? WHERE idTblTipoUsuarios=?';
+        const SQL = 'UPDATE tblTipoUsuarios SET strDescricao=? WHERE idtblTipoUsuarios=?';
 
         try {
             const [result] = await conexao.promise().execute(SQL, [this.nomeTipoUsuario, this.idTipoUsuario]);
@@ -48,7 +48,7 @@ class TipoUsuario {
 
     async isTipoUsuario() {
         const conexao = Banco.getConexao();
-        const SQL = 'SELECT COUNT(*) AS qtd FROM tbltipousuarios WHERE strDescricao =?;';
+        const SQL = 'SELECT COUNT(*) AS qtd FROM tblTipoUsuarios WHERE strDescricao =?;';
 
         try {
             const [rows] = await conexao.promise().execute(SQL, [this.nomeTipoUsuario]);
@@ -61,7 +61,7 @@ class TipoUsuario {
 
     async readAll() {
         const conexao = Banco.getConexao();
-        const SQL = 'SELECT * FROM tbltipousuarios ORDER BY strDescricao';
+        const SQL = 'SELECT * FROM tblTipoUsuarios ORDER BY strDescricao';
 
         try {
             const [rows] = await conexao.promise().execute(SQL);
@@ -74,7 +74,7 @@ class TipoUsuario {
 
     async readByID() {
         const conexao = Banco.getConexao();
-        const SQL = 'SELECT * FROM tbltipousuarios WHERE idTblTipoUsuarios = ?;';
+        const SQL = 'SELECT * FROM tblTipoUsuarios WHERE idtblTipoUsuarios = ?;';
 
         try {
             const [rows] = await conexao.promise().execute(SQL, [this.idTipoUsuario]);
